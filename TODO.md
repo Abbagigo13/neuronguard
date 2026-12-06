@@ -47,7 +47,7 @@
 
 ## Phase 4 — Run evidence
 
-- [ ] Show release safety, reward-validity metrics, quality-versus-emission rankings, latency, validator agreement, event timelines, failures, and recommended fixes.
+- [x] Show release safety, reward-validity metrics, quality-versus-emission rankings, latency, validator agreement, event timelines, failures, and recommended fixes.
 
 ## Phase 5 — Scenario library
 

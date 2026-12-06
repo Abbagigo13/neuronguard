@@ -42,8 +42,8 @@
 
 ## Phase 3 — Simulation workflow
 
-- [ ] Allow users to choose a subnet or protocol, select scenarios, configure parameters, choose an environment, and start a reproducible run.
-- [ ] Show staged progress, retry, cancellation, loading, error, and success states.
+- [x] Allow users to choose a subnet or protocol, select scenarios, configure parameters, choose an environment, and start a reproducible run.
+- [x] Show staged progress, retry, cancellation, loading, error, and success states.
 
 ## Phase 4 — Run evidence
 

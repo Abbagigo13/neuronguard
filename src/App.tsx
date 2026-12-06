@@ -3,6 +3,7 @@ import { AppShell } from './components/AppShell'
 import { LandingPage } from './pages/LandingPage'
 import { OverviewPage } from './pages/OverviewPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
+import { SimulationPage } from './pages/SimulationPage'
 
 export default function App() {
   return (
@@ -12,7 +13,7 @@ export default function App() {
         <Route path="/app" element={<AppShell />}>
           <Route index element={<OverviewPage />} />
           <Route path="runs" element={<PlaceholderPage />} />
-          <Route path="runs/new" element={<PlaceholderPage />} />
+          <Route path="runs/new" element={<SimulationPage />} />
           <Route path="runs/:runId" element={<PlaceholderPage />} />
           <Route path="scenarios" element={<PlaceholderPage />} />
           <Route path="subnets" element={<PlaceholderPage />} />

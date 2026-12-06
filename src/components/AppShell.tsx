@@ -36,7 +36,7 @@ export function AppShell() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const navigate = useNavigate()
   const location = useLocation()
-  const pageLabel = navigation.concat(secondaryNavigation).find((item) => item.to === location.pathname)?.label ?? 'Overview'
+  const pageLabel = navigation.concat(secondaryNavigation).find((item) => item.to === location.pathname)?.label ?? (location.pathname.startsWith('/app/runs') ? 'Runs' : 'Overview')
 
   return (
     <div className="app-frame">

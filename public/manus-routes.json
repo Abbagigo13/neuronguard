@@ -3,6 +3,8 @@
     { "path": "/", "title": "NeuronGuard" },
     { "path": "/app", "title": "Overview" },
     { "path": "/app/runs", "title": "Runs" },
+    { "path": "/app/runs/new", "title": "Run a simulation" },
+    { "path": "/app/runs/:runId", "title": "Run detail" },
     { "path": "/app/scenarios", "title": "Scenarios" },
     { "path": "/app/subnets", "title": "Subnets" },
     { "path": "/app/reports", "title": "Reports" },

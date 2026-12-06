@@ -1,0 +1,27 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { AppShell } from './components/AppShell'
+import { LandingPage } from './pages/LandingPage'
+import { OverviewPage } from './pages/OverviewPage'
+import { PlaceholderPage } from './pages/PlaceholderPage'
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/app" element={<AppShell />}>
+          <Route index element={<OverviewPage />} />
+          <Route path="runs" element={<PlaceholderPage />} />
+          <Route path="runs/new" element={<PlaceholderPage />} />
+          <Route path="runs/:runId" element={<PlaceholderPage />} />
+          <Route path="scenarios" element={<PlaceholderPage />} />
+          <Route path="subnets" element={<PlaceholderPage />} />
+          <Route path="reports" element={<PlaceholderPage />} />
+          <Route path="integrations" element={<PlaceholderPage />} />
+          <Route path="settings" element={<PlaceholderPage />} />
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  )
+}

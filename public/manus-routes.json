@@ -1,0 +1,12 @@
+{
+  "routes": [
+    { "path": "/", "title": "NeuronGuard" },
+    { "path": "/app", "title": "Overview" },
+    { "path": "/app/runs", "title": "Runs" },
+    { "path": "/app/scenarios", "title": "Scenarios" },
+    { "path": "/app/subnets", "title": "Subnets" },
+    { "path": "/app/reports", "title": "Reports" },
+    { "path": "/app/integrations", "title": "Integrations" },
+    { "path": "/app/settings", "title": "Settings" }
+  ]
+}

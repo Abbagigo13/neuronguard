@@ -1,4 +1,4 @@
-import type { EvidenceReport, MetricPoint, Scenario, SimulationRun } from './types'
+import type { EvidenceReport, MetricPoint, Scenario, SimulationRun, TestnetObservation } from './types'
 
 export const runs: SimulationRun[] = [
   {
@@ -90,5 +90,14 @@ export const reports: EvidenceReport[] = [
     metrics: { rewardValidity: '0.87', rankAgreement: '89%', medianLatency: '910ms', validatorAgreement: '92%' },
     findings: [],
     previousComparison: 'Reward validity held within 0.04 of the stable baseline across all nine workload slices.',
+  },
+]
+
+export const testnetObservations: TestnetObservation[] = [
+  {
+    id: 'shadow_text_synthesis', name: 'Text synthesis / scoring-v3', netuid: 42, network: 'Bittensor testnet', adapter: 'Read-only shadow adapter', status: 'Observed', lastBlock: 1874421, observedAt: '4 minutes ago', validators: 8, miners: 32, emissionShare: '12.8%', rewardValidity: '0.79', localBaseline: '0.91', delta: '-0.12', blockTime: '12.4s', credentialScope: 'Hotkey-free observation',
+  },
+  {
+    id: 'shadow_retrieval', name: 'Retrieval / benchmark-v2', netuid: 18, network: 'Bittensor testnet', adapter: 'Read-only shadow adapter', status: 'Stale', lastBlock: 1874010, observedAt: '38 minutes ago', validators: 5, miners: 21, emissionShare: '8.4%', rewardValidity: '0.86', localBaseline: '0.88', delta: '-0.02', blockTime: '12.1s', credentialScope: 'Hotkey-free observation',
   },
 ]

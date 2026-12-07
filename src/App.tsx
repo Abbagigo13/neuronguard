@@ -10,6 +10,7 @@ import { IntegrationsPage } from './pages/IntegrationsPage'
 import { ScenarioDetailPage } from './pages/ScenarioDetailPage'
 import { ScenariosPage } from './pages/ScenariosPage'
 import { SimulationPage } from './pages/SimulationPage'
+import { SubnetsPage } from './pages/SubnetsPage'
 
 export default function App() {
   return (
@@ -23,7 +24,7 @@ export default function App() {
           <Route path="runs/:runId" element={<RunDetailPage />} />
           <Route path="scenarios" element={<ScenariosPage />} />
           <Route path="scenarios/:scenarioId" element={<ScenarioDetailPage />} />
-          <Route path="subnets" element={<PlaceholderPage />} />
+          <Route path="subnets" element={<SubnetsPage />} />
           <Route path="reports" element={<ReportsPage />} />
           <Route path="reports/:reportId" element={<ReportDetailPage />} />
           <Route path="integrations" element={<IntegrationsPage />} />

@@ -63,7 +63,7 @@
 
 ## Phase 8 — Testnet shadow mode
 
-- [ ] Add controlled Bittensor testnet integration with explicit wallet and credential boundaries.
+- [x] Add controlled Bittensor testnet integration with explicit wallet and credential boundaries.
 
 ## Phase 9 — Responsive accessibility hardening
 

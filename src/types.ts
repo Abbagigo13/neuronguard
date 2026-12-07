@@ -67,3 +67,22 @@ export interface EvidenceReport {
   findings: ReportFinding[]
   previousComparison: string
 }
+
+export interface TestnetObservation {
+  id: string
+  name: string
+  netuid: number
+  network: 'Bittensor testnet'
+  adapter: 'Read-only shadow adapter'
+  status: 'Observed' | 'Stale' | 'Needs credentials'
+  lastBlock: number
+  observedAt: string
+  validators: number
+  miners: number
+  emissionShare: string
+  rewardValidity: string
+  localBaseline: string
+  delta: string
+  blockTime: string
+  credentialScope: string
+}

@@ -55,7 +55,7 @@
 
 ## Phase 6 — Reports
 
-- [ ] Provide shareable HTML and JSON evidence reports containing run IDs, code commits, scenario versions, environment metadata, metrics, and pass-or-block decisions.
+- [x] Provide shareable HTML and JSON evidence reports containing run IDs, code commits, scenario versions, environment metadata, metrics, and pass-or-block decisions.
 
 ## Phase 7 — Developer release workflow
 

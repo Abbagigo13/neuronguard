@@ -9,6 +9,7 @@
     { "path": "/app/scenarios/:scenarioId", "title": "Scenario detail" },
     { "path": "/app/subnets", "title": "Subnets" },
     { "path": "/app/reports", "title": "Reports" },
+    { "path": "/app/reports/:reportId", "title": "Report detail" },
     { "path": "/app/integrations", "title": "Integrations" },
     { "path": "/app/settings", "title": "Settings" }
   ]

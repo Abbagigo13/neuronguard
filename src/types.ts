@@ -36,3 +36,34 @@ export interface MetricPoint {
   quality: number
   reward: number
 }
+
+export interface ReportFinding {
+  severity: Severity
+  title: string
+  detail: string
+}
+
+export interface EvidenceReport {
+  id: string
+  runId: string
+  name: string
+  scenario: string
+  scenarioVersion: string
+  status: RunStatus
+  decision: 'Pass' | 'Warning' | 'Block'
+  generatedAt: string
+  commit: string
+  environment: string
+  duration: string
+  workload: string
+  miners: number
+  validators: number
+  metrics: {
+    rewardValidity: string
+    rankAgreement: string
+    medianLatency: string
+    validatorAgreement: string
+  }
+  findings: ReportFinding[]
+  previousComparison: string
+}

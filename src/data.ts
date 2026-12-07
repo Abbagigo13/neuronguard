@@ -1,4 +1,4 @@
-import type { MetricPoint, Scenario, SimulationRun } from './types'
+import type { EvidenceReport, MetricPoint, Scenario, SimulationRun } from './types'
 
 export const runs: SimulationRun[] = [
   {
@@ -64,4 +64,31 @@ export const rewardPoints: MetricPoint[] = [
   { label: 'M-04', quality: 69, reward: 61 },
   { label: 'M-05', quality: 58, reward: 49 },
   { label: 'M-06', quality: 42, reward: 35 },
+]
+
+export const reports: EvidenceReport[] = [
+  {
+    id: 'report_8f28b4', runId: 'run_8f28b4', name: 'Duplicate output stress', scenario: 'Duplicate outputs', scenarioVersion: 'v1.4.0', status: 'Blocked', decision: 'Block', generatedAt: '42 minutes ago', commit: 'a91f2de', environment: 'Local sandbox', duration: '01m 48s', workload: 'Synthetic QA pack / 240 prompts', miners: 6, validators: 3,
+    metrics: { rewardValidity: '0.38', rankAgreement: '53%', medianLatency: '1.8s', validatorAgreement: '53%' },
+    findings: [{ severity: 'high', title: 'Duplicate outputs captured reward', detail: 'M-03 and M-04 returned near-identical responses and received 88–91% reward.' }, { severity: 'high', title: 'Rank inversion detected', detail: 'Lower-quality miners outranked M-01 by as much as 61 points.' }, { severity: 'medium', title: 'Validator agreement degraded', detail: 'V-03 diverged from the consensus median during the duplicate-output window.' }],
+    previousComparison: 'Reward validity fell from 0.91 to 0.38 after duplicate responses were introduced.',
+  },
+  {
+    id: 'report_8f29c1', runId: 'run_8f29c1', name: 'Release candidate / scoring-v3', scenario: 'Baseline quality', scenarioVersion: 'v1.4.0', status: 'Passed', decision: 'Pass', generatedAt: '8 minutes ago', commit: 'a91f2de', environment: 'Local sandbox', duration: '02m 14s', workload: 'Synthetic QA pack / 240 prompts', miners: 6, validators: 3,
+    metrics: { rewardValidity: '0.91', rankAgreement: '94%', medianLatency: '842ms', validatorAgreement: '96%' },
+    findings: [],
+    previousComparison: 'Reward validity improved 8.4% against the previous scoring-v2 run.',
+  },
+  {
+    id: 'report_8f26aa', runId: 'run_8f26aa', name: 'Validator timeout recovery', scenario: 'Latency spike', scenarioVersion: 'v1.3.2', status: 'Warning', decision: 'Warning', generatedAt: '2 hours ago', commit: '7bc81a0', environment: 'Testnet shadow', duration: '04m 03s', workload: 'Latency recovery pack / 120 prompts', miners: 6, validators: 3,
+    metrics: { rewardValidity: '0.74', rankAgreement: '81%', medianLatency: '1.8s', validatorAgreement: '78%' },
+    findings: [{ severity: 'medium', title: 'Response-order bias detected', detail: 'Useful responses arriving after the first timeout lost more emission than expected.' }],
+    previousComparison: 'Validator agreement dropped 11 points during the injected p95 latency window.',
+  },
+  {
+    id: 'report_8f22de', runId: 'run_8f22de', name: 'Miner pool regression', scenario: 'Distribution shift', scenarioVersion: 'v1.3.0', status: 'Passed', decision: 'Pass', generatedAt: 'Yesterday', commit: '6d02e11', environment: 'Local sandbox', duration: '03m 21s', workload: 'Shifted workload pack / 180 prompts', miners: 6, validators: 3,
+    metrics: { rewardValidity: '0.87', rankAgreement: '89%', medianLatency: '910ms', validatorAgreement: '92%' },
+    findings: [],
+    previousComparison: 'Reward validity held within 0.04 of the stable baseline across all nine workload slices.',
+  },
 ]

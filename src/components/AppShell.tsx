@@ -17,7 +17,7 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const navigation = [
   { label: 'Overview', to: '/app', icon: LayoutDashboard },
@@ -38,15 +38,33 @@ export function AppShell() {
   const location = useLocation()
   const pageLabel = navigation.concat(secondaryNavigation).find((item) => item.to === location.pathname)?.label ?? (location.pathname.startsWith('/app/runs') ? 'Runs' : location.pathname.startsWith('/app/scenarios') ? 'Scenarios' : location.pathname.startsWith('/app/reports') ? 'Reports' : 'Overview')
 
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null
+      const isTyping = target?.matches('input, textarea, select, [contenteditable="true"]')
+      if (event.key === 'Escape') setMobileOpen(false)
+      if (isTyping || event.metaKey || event.ctrlKey || event.altKey) return
+      if (event.key === '/') {
+        const search = document.querySelector<HTMLInputElement>('[data-global-search]')
+        if (search) { event.preventDefault(); search.focus() }
+      }
+      if (event.key.toLowerCase() === 'r') navigate('/app/runs/new')
+      if (event.key.toLowerCase() === 'e') navigate('/app/reports')
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [navigate])
+
   return (
     <div className="app-frame">
-      <aside className={`app-sidebar ${mobileOpen ? 'is-open' : ''}`}>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+      <aside id="app-navigation" className={`app-sidebar ${mobileOpen ? 'is-open' : ''}`} aria-label="Application sidebar">
         <div className="sidebar-topline">
           <NavLink to="/" className="app-brand" onClick={() => setMobileOpen(false)}>
             <span className="brand-mark"><ShieldCheck size={17} /></span>
             <span>NeuronGuard</span>
           </NavLink>
-          <button className="icon-button sidebar-close" aria-label="Close navigation" onClick={() => setMobileOpen(false)}><X size={18} /></button>
+            <button className="icon-button sidebar-close" aria-label="Close navigation" onClick={() => setMobileOpen(false)}><X size={18} aria-hidden="true" /></button>
         </div>
 
         <div className="workspace-switcher">
@@ -74,7 +92,7 @@ export function AppShell() {
         </nav>
 
         <div className="sidebar-bottom">
-          <div className="sidebar-status"><span className="online-dot" /> All systems operational</div>
+          <div className="sidebar-status" role="status"><span className="online-dot" /> All systems operational</div>
           <div className="sidebar-help"><CircleHelp size={15} /><span>Documentation</span><BookOpen size={14} /></div>
           <div className="user-row"><span className="user-avatar">UI</span><span><strong>Umar Idris</strong><small>Owner</small></span><ChevronDown size={14} /></div>
         </div>
@@ -82,19 +100,19 @@ export function AppShell() {
 
       {mobileOpen && <button className="mobile-backdrop" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />}
 
-      <main className="app-main">
+      <main id="main-content" className="app-main" tabIndex={-1}>
         <header className="app-header">
           <div className="header-left">
-            <button className="icon-button mobile-menu" aria-label="Open navigation" onClick={() => setMobileOpen(true)}><Menu size={20} /></button>
+            <button className="icon-button mobile-menu" aria-label="Open navigation" aria-controls="app-navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)}><Menu size={20} aria-hidden="true" /></button>
             <div><span className="header-kicker">Acme Labs / Testnet</span><h1>{pageLabel}</h1></div>
           </div>
           <div className="header-actions">
-            <button className="environment-select"><span className="environment-dot" />Testnet shadow<ChevronDown size={14} /></button>
-            <button className="header-docs"><BookOpen size={16} /><span>Docs</span></button>
+            <button className="environment-select" aria-label="Current environment: Testnet shadow"><span className="environment-dot" />Testnet shadow<ChevronDown size={14} aria-hidden="true" /></button>
+            <button className="header-docs" aria-label="Open documentation"><BookOpen size={16} aria-hidden="true" /><span>Docs</span></button>
             <button className="avatar-button" aria-label="Open profile menu">UI</button>
           </div>
         </header>
-        <div className="app-content">
+        <div className="app-content" aria-live="polite">
           <Outlet />
         </div>
       </main>

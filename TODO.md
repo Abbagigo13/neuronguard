@@ -67,7 +67,7 @@
 
 ## Phase 9 — Responsive accessibility hardening
 
-- [ ] Provide responsive mobile layouts, keyboard navigation, screen-reader labels, reduced-motion support, contrast checks, focus states, and mobile-friendly touch targets.
+- [x] Provide responsive mobile layouts, keyboard navigation, screen-reader labels, reduced-motion support, contrast checks, focus states, and mobile-friendly touch targets.
 
 ## Phase 10 — Hackathon demo readiness
 

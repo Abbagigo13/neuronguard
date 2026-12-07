@@ -59,7 +59,7 @@
 
 ## Phase 7 — Developer release workflow
 
-- [ ] Provide CLI-oriented actions and GitHub Actions integration that blocks unsafe changes when configured quality thresholds fail.
+- [x] Provide CLI-oriented actions and GitHub Actions integration that blocks unsafe changes when configured quality thresholds fail.
 
 ## Phase 8 — Testnet shadow mode
 

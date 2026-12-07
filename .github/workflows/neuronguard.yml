@@ -1,0 +1,31 @@
+name: NeuronGuard release gate
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  incentive-check:
+    name: Test incentive mechanism
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build application
+        run: npm run build
+
+      # Replace this path with the JSON report produced by your simulation runner.
+      - name: Run NeuronGuard release gate
+        run: npm run neuronguard:check -- --report ./artifacts/neuronguard/report.json --config ./neuronguard.config.json
+
+      - name: Publish evidence summary
+        if: always()
+        run: cat "$GITHUB_STEP_SUMMARY"

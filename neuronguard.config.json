@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "thresholds": {
+    "rewardValidity": 0.8,
+    "rankAgreement": 0.85,
+    "validatorAgreement": 0.85,
+    "maxMedianLatencyMs": 1500
+  },
+  "blockOn": ["Block"],
+  "scenarios": [
+    "baseline-quality",
+    "duplicate-outputs",
+    "latency-spike"
+  ]
+}

@@ -4,6 +4,8 @@ import { LandingPage } from './pages/LandingPage'
 import { OverviewPage } from './pages/OverviewPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
 import { RunDetailPage } from './pages/RunDetailPage'
+import { ScenarioDetailPage } from './pages/ScenarioDetailPage'
+import { ScenariosPage } from './pages/ScenariosPage'
 import { SimulationPage } from './pages/SimulationPage'
 
 export default function App() {
@@ -16,7 +18,8 @@ export default function App() {
           <Route path="runs" element={<PlaceholderPage />} />
           <Route path="runs/new" element={<SimulationPage />} />
           <Route path="runs/:runId" element={<RunDetailPage />} />
-          <Route path="scenarios" element={<PlaceholderPage />} />
+          <Route path="scenarios" element={<ScenariosPage />} />
+          <Route path="scenarios/:scenarioId" element={<ScenarioDetailPage />} />
           <Route path="subnets" element={<PlaceholderPage />} />
           <Route path="reports" element={<PlaceholderPage />} />
           <Route path="integrations" element={<PlaceholderPage />} />

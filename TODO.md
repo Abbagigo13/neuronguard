@@ -51,7 +51,7 @@
 
 ## Phase 5 — Scenario library
 
-- [ ] Support baseline quality, latency spikes, miner outages, duplicate outputs, validator copying, validator collusion, and distribution shifts.
+- [x] Support baseline quality, latency spikes, miner outages, duplicate outputs, validator copying, validator collusion, and distribution shifts.
 
 ## Phase 6 — Reports
 

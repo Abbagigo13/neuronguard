@@ -14,8 +14,18 @@ export interface SimulationRun {
 }
 
 export interface Scenario {
+  id: string
   name: string
   description: string
+  category: 'Quality' | 'Resilience' | 'Adversarial' | 'Robustness'
+  threat: string
+  whatItTests: string
+  expectedSignal: string
+  recommendedFix: string
+  version: string
+  duration: string
+  runs: number
+  coverage: string
   status: RunStatus
   severity: Severity
   lastRun: string

@@ -1,0 +1,19 @@
+{
+  "workspace": "Acme Labs / scoring-v3",
+  "flawed": {
+    "commit": "a91f2de",
+    "scenario": "duplicate-outputs@v1.4.0",
+    "decision": "Block",
+    "rewardValidity": 0.38,
+    "copiedEmission": "64%",
+    "failure": "speed bonus masks copied output"
+  },
+  "corrected": {
+    "commit": "b02c8e1",
+    "scenario": "duplicate-outputs@v1.4.0",
+    "decision": "Pass",
+    "rewardValidity": 0.91,
+    "copiedEmission": "0%",
+    "fix": "duplicate penalty applied before emission"
+  }
+}

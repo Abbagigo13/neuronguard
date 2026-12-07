@@ -71,4 +71,4 @@
 
 ## Phase 10 — Hackathon demo readiness
 
-- [ ] Prepare a seeded demo workspace with a deliberately flawed incentive mechanism, a corrected version, sample reports, documentation links, and a complete demo path.
+- [x] Prepare a seeded demo workspace with a deliberately flawed incentive mechanism, a corrected version, sample reports, documentation links, and a complete demo path.

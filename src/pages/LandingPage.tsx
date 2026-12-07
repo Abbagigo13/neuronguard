@@ -25,7 +25,7 @@ export function LandingPage() {
             <div className="section-kicker"><span className="pulse-dot" /> Release confidence for Bittensor teams</div>
             <h1>Test the incentives <em>before the network does.</em></h1>
             <p className="hero-lede">NeuronGuard simulates miners, validators, failures, and adversarial behavior so subnet teams can verify that useful work—not gaming—receives the reward.</p>
-            <div className="hero-actions"><button className="button button-primary" onClick={() => navigate('/app/runs/new')}><Play size={16} fill="currentColor" /> Run a sample simulation</button><a className="button button-quiet" href="#workflow">See how it works <ChevronRight size={16} /></a></div>
+            <div className="hero-actions"><button className="button button-primary" onClick={() => navigate('/demo')}><Play size={16} fill="currentColor" /> Run a sample simulation</button><a className="button button-quiet" href="#workflow">See how it works <ChevronRight size={16} /></a></div>
             <div className="hero-meta"><span><Check size={15} /> Local-first</span><span><Check size={15} /> Reproducible</span><span><Check size={15} /> No wallet custody</span></div>
           </div>
           <div className="hero-visual" aria-label="Illustration of workload flowing through miners and validators into a release decision">

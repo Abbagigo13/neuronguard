@@ -4,15 +4,17 @@ NeuronGuard now has a server-capable architecture. The browser remains a present
 
 ## Hosted services
 
-The WebDev project uses Manus OAuth for application accounts and managed MySQL for durable data. The schema lives in `server/migrations/001_initial.sql` and is applied additively at startup. Development and published environments share the managed database, so migrations and seed writes must be treated as production data changes.
+The hosted product uses GitHub OAuth for application accounts, Railway-owned signed session cookies, and managed MySQL for durable data. The schema lives in `server/migrations/001_initial.sql` and is applied additively at startup. Development and published environments share the managed database, so migrations and seed writes must be treated as production data changes. Core authentication and persistence do not depend on Manus services or credits.
 
 Stripe Checkout and the exact-byte `/api/stripe/webhook` route remain scaffolded for a later launch. Billing is currently **Coming soon** and the UI has no active checkout affordance; no subscription is represented as active. Entitlements may only be granted after a verified `checkout.session.completed` event when billing is intentionally enabled.
 
 ## Environment contract
 
-Platform-managed values include `MANUS_PROJECT_ID`, `MANUS_OAUTH_PORTAL_URL`, `MANUS_OAUTH_API_URL`, `MANUS_JWT_SECRET`, and `DATABASE_URL`. Optional server values are:
+Required server values for the independent deployment are `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `SESSION_SECRET`, and `DATABASE_URL`. Optional server values are:
 
 - `APP_ORIGIN` — fixed browser-visible origin for OAuth callbacks and checkout redirects.
+- `BACKEND_ORIGIN` — public Railway URL used as the GitHub OAuth callback origin.
+- `FRONTEND_ORIGIN` — public Vercel URL used as the post-login redirect and credentialed CORS origin.
 - `BITTENSOR_RPC_URL` — optional `wss://` Subtensor endpoint. The adapter defaults to the official public testnet endpoint.
 - `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` — only when Stripe is enabled and available for the deployment.
 

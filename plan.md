@@ -6,7 +6,7 @@ Turn the Phase 10 functional prototype into a hosted, multi-workspace developer-
 
 ## Required behavior
 
-- Users can sign in with Manus OAuth and see a real authenticated session.
+- Users can sign in with GitHub OAuth and see a Railway-owned authenticated session.
 - Workspaces, memberships, scenarios, runs, reports, network observations, billing customers, entitlements, and webhook event IDs persist in managed MySQL.
 - Every private API route authenticates the caller and authorizes the workspace membership.
 - The app can read public Bittensor network/metagraph data through a server-side adapter and label observations as live, stale, or unavailable.
@@ -17,7 +17,7 @@ Turn the Phase 10 functional prototype into a hosted, multi-workspace developer-
 ## Architecture
 
 - `server/index.mjs`: Express API, Vite middleware in development, static serving in production.
-- `server/auth.mjs`: Manus OAuth redirect/callback, JWT validation, session helpers, and workspace authorization.
+- `server/auth.mjs`: GitHub OAuth redirect/callback, Railway-signed session validation, session helpers, and workspace authorization.
 - `server/db.mjs` and `server/migrations/001_initial.sql`: pooled MySQL access and additive schema initialization.
 - `server/bittensor.mjs`: server-side read-only adapter with configurable public endpoint, timeout, stale-data handling, and normalized observation contract.
 - `server/billing.mjs`: Stripe Checkout, entitlement lookup, and exact-byte webhook verification with processed-event idempotency.
@@ -28,7 +28,7 @@ Turn the Phase 10 functional prototype into a hosted, multi-workspace developer-
 ## Product slices
 
 1. **Foundation** — enable WebDev server/database, add deployment contract, migrations, health endpoint, and API client.
-2. **Identity and workspace** — Manus OAuth, session-aware shell, workspace membership model, and protected API boundary.
+2. **Identity and workspace** — GitHub OAuth, Railway-owned session-aware shell, workspace membership model, and protected API boundary.
 3. **Persistence** — replace fixture reads/writes for runs, reports, scenarios, and observations with database-backed routes while retaining seeded demo data.
 4. **Live Bittensor observation** — server-side public RPC adapter, freshness metadata, polling endpoint, and audit trail.
 5. **Billing** — Stripe sandbox, checkout, webhook fulfillment, plan entitlements, and billing history UI.
@@ -43,7 +43,7 @@ The existing calm observability-lab visual system remains unchanged. New states 
 - Managed `server` and `database` capabilities are enabled through WebDev config.
 - Stripe is enabled through the managed integration; the app owns fulfillment state and event deduplication.
 - `BITTENSOR_RPC_URL` is a protected server secret or a documented public endpoint fallback, never bundled into the client.
-- `APP_ORIGIN` is used for fixed callback and checkout URL construction; no request Host is trusted for redirect destinations.
+- `BACKEND_ORIGIN` and `FRONTEND_ORIGIN` are used for fixed OAuth callback and post-login redirect construction; no request Host is trusted for redirect destinations.
 - Docker production serving uses `PORT`, a public unauthenticated `/healthz`, and API-before-static routing.
 
 ## Security boundary

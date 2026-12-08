@@ -4,8 +4,10 @@ export interface MetagraphNeuron { uid: number; hotkey: string | null; active: b
 export interface TypedMetagraph { netuid: number; name: string; symbol: string; snapshotBlock: number; tempo: number; lastStep: number; blocksSinceLastStep: number; numUids: number; activeMiners: number; validators: number; subnetEmission: number; totalStake: number; topEmission: MetagraphNeuron[]; neurons: MetagraphNeuron[]; endpoint: string }
 export interface NetworkObservation { network: string; netuid: number; endpoint: string; adapter: string; status: 'live' | 'unavailable' | string; blockNumber: number | null; blockHash: string | null; chain: string | null; observedAt: string; freshnessSeconds: number | null; dataCompleteness: 'typed-metagraph' | 'none' | string; metagraph?: TypedMetagraph; error?: string }
 
+export const API_BASE_URL = String(import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
+
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
-  const response = await fetch(path, { credentials: 'include', ...options, headers: { 'content-type': 'application/json', ...(options.headers || {}) } })
+  const response = await fetch(`${API_BASE_URL}${path}`, { credentials: 'include', ...options, headers: { 'content-type': 'application/json', ...(options.headers || {}) } })
   const payload = await response.json().catch(() => ({}))
   if (!response.ok) throw new Error(payload.message || payload.error || `Request failed: ${response.status}`)
   return payload as T

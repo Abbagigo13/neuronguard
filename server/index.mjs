@@ -12,6 +12,20 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(__dirname, '..')
 const app = express()
 const isDev = process.env.NODE_ENV !== 'production'
+const frontendOrigin = process.env.FRONTEND_ORIGIN || process.env.APP_ORIGIN || ''
+
+app.use((req, res, next) => {
+  const origin = req.headers.origin
+  if (frontendOrigin && origin === frontendOrigin) {
+    res.setHeader('Access-Control-Allow-Origin', origin)
+    res.setHeader('Access-Control-Allow-Credentials', 'true')
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS')
+    res.setHeader('Vary', 'Origin')
+  }
+  if (req.method === 'OPTIONS') return res.sendStatus(frontendOrigin && origin === frontendOrigin ? 204 : 403)
+  next()
+})
 
 app.get('/healthz', (req, res) => res.json({ ok: true, service: 'neuronguard', database: databaseMode(), databaseReady: isDatabaseReady(), time: new Date().toISOString() }))
 stripeWebhookRoute(app)

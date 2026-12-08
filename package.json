@@ -4,19 +4,24 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
+    "dev": "node server/index.mjs",
+    "start": "NODE_ENV=production node server/index.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "neuronguard:check": "node scripts/neuronguard-check.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
+    "cookie": "^2.0.2",
+    "express": "^5.3.0",
     "lucide-react": "latest",
+    "mysql2": "^3.26.1",
     "react": "latest",
     "react-dom": "latest",
     "react-router-dom": "latest",
     "typescript": "latest",
-    "vite": "latest"
+    "vite": "latest",
+    "ws": "^8.23.1"
   },
   "devDependencies": {
     "@types/react": "^19.3.3",

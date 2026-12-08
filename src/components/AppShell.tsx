@@ -18,6 +18,7 @@ import {
   X,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { useAuth } from '../auth'
 
 const navigation = [
   { label: 'Overview', to: '/app', icon: LayoutDashboard },
@@ -29,6 +30,7 @@ const navigation = [
 
 const secondaryNavigation = [
   { label: 'Integrations', to: '/app/integrations', icon: Plug },
+  { label: 'Wallet operations', to: '/app/wallet', icon: ShieldCheck },
   { label: 'Settings', to: '/app/settings', icon: Settings },
 ]
 
@@ -36,7 +38,8 @@ export function AppShell() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const navigate = useNavigate()
   const location = useLocation()
-  const pageLabel = navigation.concat(secondaryNavigation).find((item) => item.to === location.pathname)?.label ?? (location.pathname.startsWith('/app/runs') ? 'Runs' : location.pathname.startsWith('/app/scenarios') ? 'Scenarios' : location.pathname.startsWith('/app/reports') ? 'Reports' : 'Overview')
+  const { user } = useAuth()
+  const pageLabel = navigation.concat(secondaryNavigation).find((item) => item.to === location.pathname)?.label ?? (location.pathname.startsWith('/app/runs') ? 'Runs' : location.pathname.startsWith('/app/scenarios') ? 'Scenarios' : location.pathname.startsWith('/app/reports') ? 'Reports' : location.pathname.startsWith('/app/wallet') ? 'Wallet operations' : 'Overview')
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -94,7 +97,7 @@ export function AppShell() {
         <div className="sidebar-bottom">
           <div className="sidebar-status" role="status"><span className="online-dot" /> All systems operational</div>
           <div className="sidebar-help"><CircleHelp size={15} /><span>Documentation</span><BookOpen size={14} /></div>
-          <div className="user-row"><span className="user-avatar">UI</span><span><strong>Umar Idris</strong><small>Owner</small></span><ChevronDown size={14} /></div>
+          <div className="user-row"><span className="user-avatar">{(user?.name || 'N').slice(0, 1).toUpperCase()}</span><span><strong>{user?.name || 'NeuronGuard user'}</strong><small>Authenticated workspace</small></span><ChevronDown size={14} /></div>
         </div>
       </aside>
 

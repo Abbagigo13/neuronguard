@@ -72,3 +72,13 @@
 ## Phase 10 — Hackathon demo readiness
 
 - [x] Prepare a seeded demo workspace with a deliberately flawed incentive mechanism, a corrected version, sample reports, documentation links, and a complete demo path.
+
+## Phase 11 — Hosted product foundation
+
+- [x] Enable the server and managed MySQL capabilities, add a production health endpoint, add additive migrations, and preserve a deterministic offline fallback when hosted services are unavailable.
+- [x] Implement Manus OAuth-backed application sessions, workspace membership authorization, protected API routes, and a session-aware application shell without inventing a development user or bypassing authentication.
+- [ ] Persist workspaces, runs, reports, scenarios, and testnet observations with workspace ownership and audit timestamps; keep the seeded demo reproducible.
+- [ ] Add a server-side Bittensor adapter that reads public network/metagraph data, records network/netuid/block/freshness metadata, handles timeouts and stale observations, and never signs or submits writes.
+- [ ] Enable Stripe sandbox billing, create server-side Checkout Sessions, persist customer/subscription/entitlement identifiers, verify webhook signatures on exact request bytes, and make event fulfillment idempotent.
+- [ ] Add a non-custodial wallet boundary that accepts only public addresses and user-held signatures, previews testnet transaction intents, requires explicit confirmation immediately before broadcast, and records an audit trail; do not implement custodial signing, seed-phrase storage, or mainnet writes.
+- [ ] Add production deployment configuration, documentation, environment contracts, and end-to-end verification for hosted auth, persistence, billing, live read-only observation, and guarded testnet operations.

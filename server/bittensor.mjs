@@ -1,6 +1,58 @@
-import WebSocket from 'ws'
+import { ApiPromise, WsProvider } from '@polkadot/api'
 
 const DEFAULT_TESTNET = 'wss://test.finney.opentensor.ai:443'
-function rpc(url, method, params = [], timeoutMs = 9000) { return new Promise((resolve, reject) => { const socket = new WebSocket(url); const timer = setTimeout(() => { socket.terminate(); reject(new Error('Bittensor RPC timeout')) }, timeoutMs); socket.once('open', () => socket.send(JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }))); socket.once('message', (raw) => { clearTimeout(timer); try { const result = JSON.parse(raw.toString()); socket.close(); if (result.error) reject(new Error(result.error.message || 'Bittensor RPC error')); else resolve(result.result) } catch (error) { reject(error) } }); socket.once('error', (error) => { clearTimeout(timer); reject(error) }) }) }
-function hexToNumber(value) { return Number.parseInt(String(value || '0').replace(/^0x/, ''), 16) }
-export async function observeTestnet(netuid = 1) { const endpoint = process.env.BITTENSOR_RPC_URL || DEFAULT_TESTNET; const observedAt = new Date().toISOString(); try { const header = await rpc(endpoint, 'chain_getHeader'); const blockNumber = hexToNumber(header.number); const chain = await rpc(endpoint, 'system_chain'); return { network: 'Bittensor testnet', netuid: Number(netuid), endpoint, adapter: 'Subtensor public RPC / chain header', status: 'live', blockNumber, blockHash: header.hash || null, chain, observedAt, freshnessSeconds: 0, dataCompleteness: 'chain-header', note: 'Live chain header confirmed. Metagraph details require a typed Subtensor client or a configured indexer.' } } catch (error) { return { network: 'Bittensor testnet', netuid: Number(netuid), endpoint, adapter: 'Subtensor public RPC / chain header', status: 'unavailable', blockNumber: null, blockHash: null, chain: null, observedAt, freshnessSeconds: null, dataCompleteness: 'none', error: error.message } } }
+const toNumber = (value) => { const number = Number(value?.toString?.() ?? value ?? 0); return Number.isFinite(number) ? number : 0 }
+const decodeText = (value) => { if (typeof value === 'string') return value; if (!Array.isArray(value)) return ''; return Buffer.from(value.map((item) => toNumber(item))).toString('utf8') }
+const safeArray = (value) => Array.isArray(value) ? value : []
+
+function summarizeMetagraph(raw, endpoint) {
+  const hotkeys = safeArray(raw.hotkeys)
+  const active = safeArray(raw.active)
+  const permits = safeArray(raw.validatorPermit)
+  const emissions = safeArray(raw.emission)
+  const dividends = safeArray(raw.dividends)
+  const incentives = safeArray(raw.incentives)
+  const consensus = safeArray(raw.consensus)
+  const alphaStake = safeArray(raw.alphaStake)
+  const taoStake = safeArray(raw.taoStake)
+  const totalStake = safeArray(raw.totalStake)
+  const count = Math.max(toNumber(raw.numUids), hotkeys.length)
+  const neurons = Array.from({ length: count }, (_, uid) => ({
+    uid,
+    hotkey: hotkeys[uid] || null,
+    active: Boolean(active[uid]),
+    validatorPermit: Boolean(permits[uid]),
+    emission: toNumber(emissions[uid]),
+    dividends: toNumber(dividends[uid]),
+    incentive: toNumber(incentives[uid]),
+    consensus: toNumber(consensus[uid]),
+    alphaStake: toNumber(alphaStake[uid]),
+    taoStake: toNumber(taoStake[uid]),
+    totalStake: toNumber(totalStake[uid]),
+  }))
+  const activeNeurons = neurons.filter((neuron) => neuron.active)
+  const validators = neurons.filter((neuron) => neuron.validatorPermit)
+  const topEmission = [...neurons].sort((a, b) => b.emission - a.emission).slice(0, 8)
+  return {
+    netuid: toNumber(raw.netuid), name: decodeText(raw.name), symbol: decodeText(raw.symbol), snapshotBlock: toNumber(raw.block), tempo: toNumber(raw.tempo), lastStep: toNumber(raw.lastStep), blocksSinceLastStep: toNumber(raw.blocksSinceLastStep), numUids: count, activeMiners: activeNeurons.length, validators: validators.length, subnetEmission: toNumber(raw.subnetEmission), totalStake: neurons.reduce((sum, neuron) => sum + neuron.totalStake, 0), endpoint, topEmission, neurons,
+  }
+}
+
+export async function observeTestnet(netuid = 1) {
+  const endpoint = process.env.BITTENSOR_RPC_URL || DEFAULT_TESTNET
+  const observedAt = new Date().toISOString()
+  let api
+  try {
+    api = await ApiPromise.create({ provider: new WsProvider(endpoint, 2, {}, 10000), noInitWarn: true })
+    const chain = (await api.rpc.system.chain()).toString()
+    const header = await api.rpc.chain.getHeader()
+    const snapshotApi = await api.at(header.hash)
+    const raw = (await snapshotApi.call.subnetInfoRuntimeApi.getMetagraph(Number(netuid))).toJSON()
+    const metagraph = summarizeMetagraph(raw, endpoint)
+    return { network: 'Bittensor testnet', netuid: Number(netuid), endpoint, adapter: 'Subtensor SubnetInfoRuntimeApi / getMetagraph', status: 'live', blockNumber: toNumber(header.number), blockHash: header.hash.toHex(), chain, observedAt, freshnessSeconds: 0, dataCompleteness: 'typed-metagraph', metagraph }
+  } catch (error) {
+    return { network: 'Bittensor testnet', netuid: Number(netuid), endpoint, adapter: 'Subtensor SubnetInfoRuntimeApi / getMetagraph', status: 'unavailable', blockNumber: null, blockHash: null, chain: null, observedAt, freshnessSeconds: null, dataCompleteness: 'none', error: error.message }
+  } finally {
+    if (api) await api.disconnect().catch(() => undefined)
+  }
+}

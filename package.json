@@ -11,6 +11,7 @@
     "neuronguard:check": "node scripts/neuronguard-check.mjs"
   },
   "dependencies": {
+    "@polkadot/api": "^17.0.2",
     "@vitejs/plugin-react": "latest",
     "cookie": "^2.0.2",
     "express": "^5.3.0",

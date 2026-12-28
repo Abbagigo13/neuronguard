@@ -2,13 +2,15 @@ import { Check, Copy, Download, FileJson, FileText, GitCommit, Link2, ShieldAler
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { StatusBadge } from '../components/StatusBadge'
-import { reports } from '../data'
+import { reports as fixtureReports } from '../data'
+import { loadSavedRuns, simRunToEvidenceReport } from '../runStore'
 import { downloadReport, reportAsHtml, reportAsJson, reportFileName } from '../reportExport'
 
 export function ReportDetailPage() {
   const navigate = useNavigate()
   const { reportId } = useParams()
-  const report = reports.find((item) => item.id === reportId) ?? reports[0]
+  const allReports = [...loadSavedRuns().map(simRunToEvidenceReport), ...fixtureReports]
+  const report = allReports.find((item) => item.id === reportId) ?? allReports[0]
   const [copied, setCopied] = useState(false)
   const copyLink = async () => { await navigator.clipboard?.writeText(window.location.href); setCopied(true); window.setTimeout(() => setCopied(false), 1800) }
   const DecisionIcon = report.decision === 'Pass' ? ShieldCheck : report.decision === 'Block' ? ShieldAlert : TriangleAlert

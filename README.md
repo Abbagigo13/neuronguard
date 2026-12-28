@@ -55,9 +55,21 @@ npm run neuronguard:check -- --report ./artifacts/neuronguard/vuln.json --config
 npm run neuronguard:sim -- --scenario baseline-quality --seed 42 --hardened --out ./artifacts/neuronguard/pass.json
 npm run neuronguard:check -- --report ./artifacts/neuronguard/pass.json --config ./neuronguard.config.json
 
-# Stress-test a saved live metagraph JSON snapshot
-npm run neuronguard:sim -- --metagraph ./snapshot.json --scenario validator-collusion --seed 7 --out ./artifacts/neuronguard/shadow.json
+# Stress-test the verified live Bittensor testnet netuid 1 (apex) snapshot
+npm run neuronguard:sim -- --metagraph ./fixtures/testnet-netuid-1.json --scenario duplicate-outputs --seed 42 --out ./artifacts/neuronguard/shadow-vuln.json
+npm run neuronguard:check -- --report ./artifacts/neuronguard/shadow-vuln.json --config ./neuronguard.config.json   # BLOCK (exit 1)
+
+npm run neuronguard:sim -- --metagraph ./fixtures/testnet-netuid-1.json --scenario duplicate-outputs --seed 42 --hardened --out ./artifacts/neuronguard/shadow-pass.json
+npm run neuronguard:check -- --report ./artifacts/neuronguard/shadow-pass.json --config ./neuronguard.config.json   # PASS (exit 0)
 ```
+
+### Verified Live Testnet Evidence (`wss://test.finney.opentensor.ai:443`)
+
+Captured via `server/bittensor.mjs` (`subnetInfoRuntimeApi.getMetagraph`) and stored in [`fixtures/testnet-netuid-1.json`](fixtures/testnet-netuid-1.json):
+
+- **Subnet:** `netuid 1` (`apex`, `α`) · **Pinned block:** `8762635` · **UIDs:** `256` · **Validator permits:** `129`
+- **Vulnerable (`duplicate-outputs`, `seed 42`):** `rewardValidity: 0.71`, `rankAgreement: 80%` (3 inversions), `duplicateCapture: 32%` → **`BLOCK` (exit 1)**
+- **Hardened (`--hardened`, `seed 42`):** `rewardValidity: 0.90`, `rankAgreement: 93%` (1 inversion), `duplicateCapture: 1%` → **`PASS` (exit 0)**
 
 ### Start the web app & API server
 

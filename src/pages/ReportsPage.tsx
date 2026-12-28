@@ -2,14 +2,16 @@ import { Download, FileCheck2, FileJson, FileText, GitCommit, Search, ShieldAler
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { StatusBadge } from '../components/StatusBadge'
-import { reports } from '../data'
+import { reports as fixtureReports } from '../data'
+import { loadSavedRuns, simRunToEvidenceReport } from '../runStore'
 import { downloadReport, reportAsHtml, reportAsJson, reportFileName } from '../reportExport'
 
 export function ReportsPage() {
   const navigate = useNavigate()
   const [query, setQuery] = useState('')
   const [decision, setDecision] = useState<'All' | 'Pass' | 'Warning' | 'Block'>('All')
-  const filtered = useMemo(() => reports.filter((report) => (decision === 'All' || report.decision === decision) && `${report.name} ${report.scenario} ${report.commit}`.toLowerCase().includes(query.toLowerCase())), [decision, query])
+  const reports = useMemo(() => [...loadSavedRuns().map(simRunToEvidenceReport), ...fixtureReports], [])
+  const filtered = useMemo(() => reports.filter((report) => (decision === 'All' || report.decision === decision) && `${report.name} ${report.scenario} ${report.commit}`.toLowerCase().includes(query.toLowerCase())), [reports, decision, query])
   const blocked = reports.filter((report) => report.decision === 'Block').length
   const passed = reports.filter((report) => report.decision === 'Pass').length
   return <div className="reports-page">

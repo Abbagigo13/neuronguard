@@ -159,3 +159,37 @@ test('CLI runner generates a report that neuronguard-check accepts (exit 0 harde
     fs.rmSync(tmpDir, { recursive: true, force: true })
   }
 })
+
+test('real pinned Bittensor testnet netuid 1 snapshot runs vulnerable (Block) and hardened (Pass)', () => {
+  const snapshotPath = path.resolve('fixtures/testnet-netuid-1.json')
+  const parsed = JSON.parse(fs.readFileSync(snapshotPath, 'utf8'))
+  const metagraph = parsed.metagraph
+
+  const vuln = runSimulation({
+    seed: 42,
+    metagraph,
+    scenarios: ['duplicate-outputs'],
+    duplicatePenalty: 0,
+    speedBonus: 0.45,
+    latencyPenalty: 0.2,
+  })
+  const hardened = runSimulation({
+    seed: 42,
+    metagraph,
+    scenarios: ['duplicate-outputs'],
+    duplicatePenalty: 0.65,
+    speedBonus: 0.05,
+    latencyPenalty: 0.05,
+    commitReveal: true,
+  })
+
+  assert.equal(vuln.source, 'live-metagraph')
+  assert.equal(vuln.netuid, 1)
+  assert.equal(vuln.snapshotBlock, 8762635)
+  assert.equal(vuln.decision, 'Block')
+  assert.ok(vuln.metrics.duplicateCapturePct > 20)
+
+  assert.equal(hardened.decision, 'Pass')
+  assert.ok(hardened.metrics.rewardValidity >= 0.8)
+  assert.ok(hardened.metrics.duplicateCapturePct <= 20)
+})

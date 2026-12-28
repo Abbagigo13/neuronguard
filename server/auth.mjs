@@ -4,23 +4,33 @@ import { databaseMode, memory, query } from './db.mjs'
 const COOKIE = 'neuronguard_session'
 const OAUTH_STATE_COOKIE = 'neuronguard_oauth_state'
 const stateCookies = new Map()
+const EPHEMERAL_DEV_SECRET = crypto.randomBytes(32).toString('hex')
+const sessionSecret = () => {
+  if (process.env.SESSION_SECRET) return process.env.SESSION_SECRET
+  if (process.env.NODE_ENV === 'production') throw new Error('SESSION_SECRET is required in production')
+  return EPHEMERAL_DEV_SECRET
+}
+const pruneStateCookies = () => {
+  const now = Date.now()
+  for (const [key, expiresAt] of stateCookies.entries()) {
+    if (expiresAt < now) stateCookies.delete(key)
+  }
+}
 const base64url = (value) => Buffer.from(value).toString('base64url')
 const parseCookie = (header = '') => Object.fromEntries(header.split(';').map((part) => part.trim().split('=').map(decodeURIComponent)).filter(([key, value]) => key && value))
 const productionCookie = () => process.env.NODE_ENV === 'production' ? '; Secure' : ''
-const setStateCookie = (res, nonce) => res.setHeader('Set-Cookie', `${OAUTH_STATE_COOKIE}=${encodeURIComponent(nonce)}; Max-Age=600; Path=/; HttpOnly; SameSite=None${productionCookie()}`)
+const setStateCookie = (res, nonce) => res.setHeader('Set-Cookie', `${OAUTH_STATE_COOKIE}=${encodeURIComponent(nonce)}; Max-Age=600; Path=/; HttpOnly; SameSite=Lax${productionCookie()}`)
 
 function sign(payload) {
   const header = base64url(JSON.stringify({ alg: 'HS256', typ: 'JWT' }))
   const body = base64url(JSON.stringify(payload))
-  const secret = process.env.SESSION_SECRET || 'development-only-secret'
-  const signature = crypto.createHmac('sha256', secret).update(`${header}.${body}`).digest('base64url')
+  const signature = crypto.createHmac('sha256', sessionSecret()).update(`${header}.${body}`).digest('base64url')
   return `${header}.${body}.${signature}`
 }
 function verify(token) {
   const [header, body, signature] = String(token || '').split('.')
   if (!header || !body || !signature) return null
-  const secret = process.env.SESSION_SECRET || 'development-only-secret'
-  const expected = crypto.createHmac('sha256', secret).update(`${header}.${body}`).digest()
+  const expected = crypto.createHmac('sha256', sessionSecret()).update(`${header}.${body}`).digest()
   const actual = Buffer.from(signature, 'base64url')
   if (expected.length !== actual.length || !crypto.timingSafeEqual(expected, actual)) return null
   try { const payload = JSON.parse(Buffer.from(body, 'base64url').toString('utf8')); return payload.exp && payload.exp < Math.floor(Date.now() / 1000) ? null : payload } catch { return null }
@@ -75,6 +85,7 @@ async function githubIdentity(accessToken) {
 export function authRoutes(app) {
   app.get('/api/auth/login', (req, res) => {
     if (!process.env.GITHUB_CLIENT_ID || !process.env.GITHUB_CLIENT_SECRET) return res.status(503).json({ error: 'github_oauth_not_configured' })
+    pruneStateCookies()
     const nonce = crypto.randomBytes(24).toString('hex')
     const redirectUri = `${backendOrigin(req)}/api/oauth/callback`
     stateCookies.set(nonce, Date.now() + 10 * 60 * 1000)

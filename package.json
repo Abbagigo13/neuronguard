@@ -8,6 +8,8 @@
     "start": "NODE_ENV=production node server/index.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test tests/*.test.mjs",
+    "neuronguard:sim": "node scripts/neuronguard-sim.mjs",
     "neuronguard:check": "node scripts/neuronguard-check.mjs"
   },
   "dependencies": {

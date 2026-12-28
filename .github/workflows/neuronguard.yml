@@ -3,6 +3,8 @@ name: NeuronGuard release gate
 on:
   pull_request:
     branches: [main]
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -16,16 +18,35 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
       - name: Install dependencies
         run: npm ci
+
+      - name: Run unit and simulator tests
+        run: npm test
 
       - name: Build application
         run: npm run build
 
-      # Replace this path with the JSON report produced by your simulation runner.
+      - name: Run deterministic baseline simulation
+        run: npm run neuronguard:sim -- --scenario baseline-quality --seed 42 --hardened --out ./artifacts/neuronguard/report.json --config ./neuronguard.config.json
+
       - name: Run NeuronGuard release gate
         run: npm run neuronguard:check -- --report ./artifacts/neuronguard/report.json --config ./neuronguard.config.json
 
+      - name: Verify adversarial regression is blocked
+        run: |
+          npm run neuronguard:sim -- --scenario duplicate-outputs --seed 42 --out ./artifacts/neuronguard/adversarial.json --config ./neuronguard.config.json
+          if npm run neuronguard:check -- --report ./artifacts/neuronguard/adversarial.json --config ./neuronguard.config.json; then
+            echo "ERROR: Expected duplicate-outputs scenario to be BLOCKED by release gate"
+            exit 1
+          fi
+
       - name: Publish evidence summary
         if: always()
-        run: cat "$GITHUB_STEP_SUMMARY"
+        run: cat "$GITHUB_STEP_SUMMARY" || true

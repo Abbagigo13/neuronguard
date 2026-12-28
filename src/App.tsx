@@ -1,10 +1,11 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell } from './components/AppShell'
-import { AuthGate, AuthProvider } from './auth'
+import { AuthProvider } from './auth'
 import { DemoPage } from './pages/DemoPage'
+import { DocsPage } from './pages/DocsPage'
 import { LandingPage } from './pages/LandingPage'
 import { OverviewPage } from './pages/OverviewPage'
-import { PlaceholderPage } from './pages/PlaceholderPage'
+import { RunsPage } from './pages/RunsPage'
 import { RunDetailPage } from './pages/RunDetailPage'
 import { ReportDetailPage } from './pages/ReportDetailPage'
 import { ReportsPage } from './pages/ReportsPage'
@@ -22,9 +23,10 @@ export default function App() {
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/demo" element={<DemoPage />} />
-        <Route path="/app" element={<AuthGate><AppShell /></AuthGate>}>
+        <Route path="/docs" element={<DocsPage />} />
+        <Route path="/app" element={<AppShell />}>
           <Route index element={<OverviewPage />} />
-          <Route path="runs" element={<PlaceholderPage />} />
+          <Route path="runs" element={<RunsPage />} />
           <Route path="runs/new" element={<SimulationPage />} />
           <Route path="runs/:runId" element={<RunDetailPage />} />
           <Route path="scenarios" element={<ScenariosPage />} />

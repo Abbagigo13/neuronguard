@@ -16,6 +16,12 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 export const api = {
   auth: { me: () => request<AuthState>('/api/auth/me'), logout: () => request<{ ok: boolean }>('/api/auth/logout', { method: 'POST' }) },
   billing: { status: () => request<{ configured: boolean; plan: string; status: string }>('/api/billing/status'), checkout: (workspaceId: string) => request<{ url: string }>('/api/billing/checkout', { method: 'POST', body: JSON.stringify({ workspaceId }) }) },
-  network: { observe: (netuid: number) => request<{ observation: NetworkObservation }>(`/api/network/observations?netuid=${encodeURIComponent(netuid)}`) },
+  network: {
+    observe: (netuid: number) => request<{ observation: NetworkObservation }>(`/api/network/observations?netuid=${encodeURIComponent(netuid)}`),
+    observePublic: (netuid: number, forceRefresh = false) => request<{ observation: NetworkObservation }>(`/api/network/observe-public?netuid=${encodeURIComponent(netuid)}${forceRefresh ? '&refresh=1' : ''}`),
+  },
+  simulations: {
+    run: (input: Record<string, unknown>) => request<{ result: unknown; observation: NetworkObservation | null }>('/api/simulations/run', { method: 'POST', body: JSON.stringify(input) }),
+  },
   wallet: { connect: (network: string, address: string) => request<{ wallet: Record<string, unknown> }>('/api/wallet/address', { method: 'POST', body: JSON.stringify({ network, address }) }), createIntent: (input: Record<string, unknown>) => request<{ intent: Record<string, unknown> }>('/api/wallet/intents', { method: 'POST', body: JSON.stringify(input) }), requestSignature: (intentId: string) => request<{ intent: Record<string, unknown>; broadcast: string; message: string }>(`/api/wallet/intents/${encodeURIComponent(intentId)}/request-signature`, { method: 'POST' }) },
 }

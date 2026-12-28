@@ -7,6 +7,7 @@ import { billingRoutes, stripeWebhookRoute } from './billing.mjs'
 import { databaseMode, initDatabase, isDatabaseReady, query } from './db.mjs'
 import { observeTestnet } from './bittensor.mjs'
 import { walletRoutes } from './wallet.mjs'
+import { runSimulation, SCENARIO_CATALOG } from '../shared/simulator.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(__dirname, '..')
@@ -33,6 +34,30 @@ app.use(express.json({ limit: '1mb' }))
 authRoutes(app)
 billingRoutes(app, requireUser)
 walletRoutes(app, requireUser)
+app.get('/api/scenarios', (_req, res) => res.json({ scenarios: SCENARIO_CATALOG }))
+app.get('/api/network/observe-public', async (req, res) => {
+  const netuid = Number(req.query.netuid || 1)
+  const forceRefresh = req.query.refresh === '1'
+  const observation = await observeTestnet(netuid, { forceRefresh })
+  res.json({ observation })
+})
+app.post('/api/simulations/run', async (req, res) => {
+  try {
+    const body = req.body || {}
+    let metagraph = body.metagraph || null
+    let observation = null
+    if (!metagraph && body.useLiveMetagraph && body.netuid) {
+      observation = await observeTestnet(Number(body.netuid))
+      if (observation.status === 'live' && observation.metagraph) {
+        metagraph = observation.metagraph
+      }
+    }
+    const result = runSimulation({ ...body, metagraph })
+    res.json({ result, observation })
+  } catch (error) {
+    res.status(400).json({ error: 'simulation_failed', message: error.message })
+  }
+})
 app.get('/api/network/observations', requireUser(async (req, res) => { const netuid = Number(req.query.netuid || 1); const observation = await observeTestnet(netuid); if (databaseMode() === 'mysql') { const workspaceId = await workspaceForUser(req.user); await query('INSERT INTO ng_observations (id, workspace_id, network, netuid, block_number, status, payload) VALUES (UUID(), ?, ?, ?, ?, ?, ?)', [workspaceId, observation.network, observation.netuid, observation.blockNumber, observation.status === 'live' ? 'live' : 'unavailable', JSON.stringify(observation)]) } res.json({ observation }) }))
 app.get('/api/workspaces', requireUser(async (req, res) => { if (databaseMode() !== 'mysql') return res.json({ workspaces: [{ id: 'demo-workspace', name: 'NeuronGuard workspace', role: 'owner' }] }); const [rows] = await query('SELECT w.id, w.name, m.role FROM ng_workspaces w JOIN ng_workspace_members m ON m.workspace_id = w.id WHERE m.user_id = ?', [req.user.id]); res.json({ workspaces: rows }) }))
 

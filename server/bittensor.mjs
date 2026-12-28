@@ -38,7 +38,16 @@ function summarizeMetagraph(raw, endpoint) {
   }
 }
 
-export async function observeTestnet(netuid = 1) {
+const CACHE_TTL_MS = 20_000
+const observationCache = new Map()
+
+export async function observeTestnet(netuid = 1, { forceRefresh = false } = {}) {
+  const id = Number(netuid) || 1
+  const cached = observationCache.get(id)
+  if (!forceRefresh && cached && Date.now() - cached.cachedAt < CACHE_TTL_MS) {
+    const ageSeconds = Math.max(0, Math.round((Date.now() - cached.cachedAt) / 1000))
+    return { ...cached.observation, freshnessSeconds: ageSeconds, cached: true }
+  }
   const endpoint = process.env.BITTENSOR_RPC_URL || DEFAULT_TESTNET
   const observedAt = new Date().toISOString()
   let api
@@ -47,11 +56,13 @@ export async function observeTestnet(netuid = 1) {
     const chain = (await api.rpc.system.chain()).toString()
     const header = await api.rpc.chain.getHeader()
     const snapshotApi = await api.at(header.hash)
-    const raw = (await snapshotApi.call.subnetInfoRuntimeApi.getMetagraph(Number(netuid))).toJSON()
+    const raw = (await snapshotApi.call.subnetInfoRuntimeApi.getMetagraph(id)).toJSON()
     const metagraph = summarizeMetagraph(raw, endpoint)
-    return { network: 'Bittensor testnet', netuid: Number(netuid), endpoint, adapter: 'Subtensor SubnetInfoRuntimeApi / getMetagraph', status: 'live', blockNumber: toNumber(header.number), blockHash: header.hash.toHex(), chain, observedAt, freshnessSeconds: 0, dataCompleteness: 'typed-metagraph', metagraph }
+    const observation = { network: 'Bittensor testnet', netuid: id, endpoint, adapter: 'Subtensor SubnetInfoRuntimeApi / getMetagraph', status: 'live', blockNumber: toNumber(header.number), blockHash: header.hash.toHex(), chain, observedAt, freshnessSeconds: 0, dataCompleteness: 'typed-metagraph', metagraph }
+    observationCache.set(id, { cachedAt: Date.now(), observation })
+    return observation
   } catch (error) {
-    return { network: 'Bittensor testnet', netuid: Number(netuid), endpoint, adapter: 'Subtensor SubnetInfoRuntimeApi / getMetagraph', status: 'unavailable', blockNumber: null, blockHash: null, chain: null, observedAt, freshnessSeconds: null, dataCompleteness: 'none', error: error.message }
+    return { network: 'Bittensor testnet', netuid: id, endpoint, adapter: 'Subtensor SubnetInfoRuntimeApi / getMetagraph', status: 'unavailable', blockNumber: null, blockHash: null, chain: null, observedAt, freshnessSeconds: null, dataCompleteness: 'none', error: error.message }
   } finally {
     if (api) await api.disconnect().catch(() => undefined)
   }

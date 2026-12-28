@@ -193,3 +193,29 @@ test('real pinned Bittensor testnet netuid 1 snapshot runs vulnerable (Block) an
   assert.ok(hardened.metrics.rewardValidity >= 0.8)
   assert.ok(hardened.metrics.duplicateCapturePct <= 20)
 })
+
+test('CLI --compare mode produces vulnerable vs hardened delta JSON on live netuid 1 snapshot', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ng-compare-'))
+  try {
+    const comparePath = path.join(tmpDir, 'compare.json')
+    const stdout = execFileSync(process.execPath, [
+      'scripts/neuronguard-sim.mjs',
+      '--metagraph', 'fixtures/testnet-netuid-1.json',
+      '--scenario', 'duplicate-outputs',
+      '--seed', '42',
+      '--compare',
+      '--out', comparePath,
+    ], { encoding: 'utf8' })
+
+    const parsed = JSON.parse(fs.readFileSync(comparePath, 'utf8'))
+    assert.equal(parsed.mode, 'compare')
+    assert.equal(parsed.netuid, 1)
+    assert.equal(parsed.vulnerable.decision, 'Block')
+    assert.equal(parsed.hardened.decision, 'Pass')
+    assert.ok(parsed.delta.rewardValidity > 0)
+    assert.ok(parsed.delta.duplicateCapturePct < 0)
+    assert.match(stdout, /\| Metric \| Vulnerable \| Hardened \| Delta \|/)
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true })
+  }
+})

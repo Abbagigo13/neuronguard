@@ -8,6 +8,20 @@ export function DemoPage() {
   const [duplicatePenalty, setDuplicatePenalty] = useState(0)
   const [commitReveal, setCommitReveal] = useState(false)
 
+  const baseline = useMemo(
+    () =>
+      runSimulation({
+        name: 'Vulnerable baseline',
+        seed: 42,
+        scenarios: ['duplicate-outputs'],
+        duplicatePenalty: 0,
+        speedBonus: 0.5,
+        latencyPenalty: 0.2,
+        commitReveal: false,
+      }),
+    []
+  )
+
   const result = useMemo(
     () =>
       runSimulation({
@@ -21,6 +35,10 @@ export function DemoPage() {
       }),
     [duplicatePenalty, commitReveal]
   )
+
+  const validityDelta = Number((result.metrics.rewardValidity - baseline.metrics.rewardValidity).toFixed(2))
+  const captureDelta = result.metrics.duplicateCapturePct - baseline.metrics.duplicateCapturePct
+  const inversionsDelta = result.metrics.rankInversions - baseline.metrics.rankInversions
 
   const isPassed = result.decision === 'Pass'
   const metrics = [
@@ -91,6 +109,26 @@ export function DemoPage() {
                   <small>{miner.delta > 0 ? '+' : ''}{miner.delta}</small>
                 </div>
               ))}
+            </div>
+            <div style={{ marginTop: '1rem', paddingTop: '0.9rem', borderTop: '1px solid #DDE4E1', fontSize: '0.82rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
+                <span className="mono-label">BASELINE (dup=0) vs CURRENT (seed 42)</span>
+                <span className="mono-label">{baseline.decision.toUpperCase()} → {result.decision.toUpperCase()}</span>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.5rem' }}>
+                <div style={{ padding: '0.45rem 0.6rem', background: '#F6F8F7', borderRadius: '6px' }}>
+                  <div style={{ color: '#66736F', fontSize: '0.72rem' }}>Validity Δ</div>
+                  <strong style={{ color: validityDelta > 0 ? '#087B6E' : '#101820' }}>{validityDelta > 0 ? '+' : ''}{validityDelta.toFixed(2)}</strong>
+                </div>
+                <div style={{ padding: '0.45rem 0.6rem', background: '#F6F8F7', borderRadius: '6px' }}>
+                  <div style={{ color: '#66736F', fontSize: '0.72rem' }}>Copied emission Δ</div>
+                  <strong style={{ color: captureDelta < 0 ? '#087B6E' : '#101820' }}>{captureDelta > 0 ? '+' : ''}{captureDelta}%</strong>
+                </div>
+                <div style={{ padding: '0.45rem 0.6rem', background: '#F6F8F7', borderRadius: '6px' }}>
+                  <div style={{ color: '#66736F', fontSize: '0.72rem' }}>Inversions Δ</div>
+                  <strong style={{ color: inversionsDelta < 0 ? '#087B6E' : '#101820' }}>{inversionsDelta > 0 ? '+' : ''}{inversionsDelta}</strong>
+                </div>
+              </div>
             </div>
           </section>
 

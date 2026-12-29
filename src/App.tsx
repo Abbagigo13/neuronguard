@@ -4,6 +4,7 @@ import { AuthProvider } from './auth'
 import { DemoPage } from './pages/DemoPage'
 import { DocsPage } from './pages/DocsPage'
 import { LandingPage } from './pages/LandingPage'
+import { LegalPage } from './pages/LegalPage'
 import { OverviewPage } from './pages/OverviewPage'
 import { RunsPage } from './pages/RunsPage'
 import { RunDetailPage } from './pages/RunDetailPage'
@@ -24,6 +25,8 @@ export default function App() {
         <Route path="/" element={<LandingPage />} />
         <Route path="/demo" element={<DemoPage />} />
         <Route path="/docs" element={<DocsPage />} />
+        <Route path="/privacy" element={<LegalPage kind="privacy" />} />
+        <Route path="/terms" element={<LegalPage kind="terms" />} />
         <Route path="/app" element={<AppShell />}>
           <Route index element={<OverviewPage />} />
           <Route path="runs" element={<RunsPage />} />

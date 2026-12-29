@@ -1,5 +1,6 @@
 import { ArrowRight, Beaker, Check, ChevronRight, GitBranch, LockKeyhole, Network, Play, ShieldCheck, Sparkles, Terminal } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
+import { SiteFooter } from '../components/SiteFooter'
 
 const features = [
   { icon: Beaker, title: 'Deterministic simulations', copy: 'Replay the same workload across controlled miners, validators, and scenario packs.' },
@@ -51,14 +52,16 @@ export function LandingPage() {
 
         <section className="features-section section-container"><div className="section-intro"><div><span className="eyebrow">The platform</span><h2>Built for the parts that are hard to fake.</h2></div><p>Neurons are only as useful as the mechanism that scores them. Test the mechanism directly.</p></div><div className="feature-grid">{features.map(({ icon: Icon, title, copy }) => <article className="feature-card" key={title}><span className="feature-icon"><Icon size={19} /></span><h3>{title}</h3><p>{copy}</p><button className="quiet-link" onClick={() => navigate('/docs')}>Read docs <ArrowRight size={14} /></button></article>)}</div></section>
 
-        <section className="architecture-section" id="architecture"><div className="section-container architecture-inner"><div className="architecture-copy"><span className="eyebrow eyebrow-light">Architecture</span><h2>Evidence stays close to the code.</h2><p>One zero-dependency simulation engine powers the CLI, GitHub Actions CI gate, Express API, and browser workbench. Connect to Bittensor testnet only for read-only metagraph snapshots.</p><div className="architecture-list"><span><Check size={15} /> Real <code>node:test</code> verification suite</span><span><Check size={15} /> JSON evidence reports &amp; PR summaries</span><span><Check size={15} /> No custody of TAO or wallet keys</span></div></div><div className="architecture-code"><div className="code-top"><span><i /><i /><i /></span><span className="mono-label">.github/workflows/neuronguard.yml</span></div><pre><code><span className="code-muted">01</span> - <span className="code-purple">name</span>: Run unit and simulator tests
-<span className="code-muted">02</span>   <span className="code-blue">run</span>: npm test
-<span className="code-muted">03</span>
-<span className="code-muted">04</span> - <span className="code-purple">name</span>: Generate deterministic report
-<span className="code-muted">05</span>   <span className="code-blue">run</span>: npm run neuronguard:sim -- --seed <span className="code-mint">42</span>
-<span className="code-muted">06</span>
-<span className="code-muted">07</span> - <span className="code-purple">name</span>: Enforce release gate
-<span className="code-muted">08</span>   <span className="code-blue">run</span>: npm run neuronguard:check -- --report ./artifacts/neuronguard/report.json</code></pre></div></div></section>
+        <section className="architecture-section" id="architecture"><div className="section-container architecture-inner"><div className="architecture-copy"><span className="eyebrow eyebrow-light">Architecture</span><h2>Evidence stays close to the code.</h2><p>One zero-dependency simulation engine powers the CLI, GitHub Actions CI gate, Express API, and browser workbench. Connect to Bittensor testnet only for read-only metagraph snapshots.</p><div className="architecture-list"><span><Check size={15} /> Real <code>node:test</code> verification suite</span><span><Check size={15} /> JSON evidence reports &amp; PR summaries</span><span><Check size={15} /> No custody of TAO or wallet keys</span></div></div><div className="architecture-code"><div className="code-top"><span><i /><i /><i /></span><span className="mono-label">.github/workflows/neuronguard.yml</span></div><pre><code>{`<span class="code-line"></span>` && <>
+<span className="code-line"><span className="code-muted">01</span> - <span className="code-purple">name</span>: Run unit and simulator tests</span>
+<span className="code-line"><span className="code-muted">02</span>   <span className="code-blue">run</span>: npm test</span>
+<span className="code-line"><span className="code-muted">03</span> </span>
+<span className="code-line"><span className="code-muted">04</span> - <span className="code-purple">name</span>: Generate deterministic report</span>
+<span className="code-line"><span className="code-muted">05</span>   <span className="code-blue">run</span>: npm run neuronguard:sim -- --seed <span className="code-mint">42</span></span>
+<span className="code-line"><span className="code-muted">06</span> </span>
+<span className="code-line"><span className="code-muted">07</span> - <span className="code-purple">name</span>: Enforce release gate</span>
+<span className="code-line"><span className="code-muted">08</span>   <span className="code-blue">run</span>: npm run neuronguard:check -- --report ./artifacts/neuronguard/report.json</span>
+</>}</code></pre></div></div></section>
 
         <section className="section-container" id="security" style={{ paddingTop: '4rem', paddingBottom: '4rem' }}>
           <div className="section-intro">
@@ -73,7 +76,7 @@ export function LandingPage() {
         </section>
       </main>
 
-      <footer className="marketing-footer"><div className="marketing-brand"><span className="brand-mark"><ShieldCheck size={17} /></span><span>NeuronGuard</span></div><span>MIT open-source · 2026 Bittensor Global Hackathon (Track 2)</span><span className="mono-label">v1.0 simulator</span></footer>
+      <SiteFooter />
     </div>
   )
 }

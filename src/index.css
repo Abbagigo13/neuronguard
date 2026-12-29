@@ -268,3 +268,55 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(37, 99, 235, .35
 /* Phase 11 — hosted product foundation */
 .auth-page { min-height: 100vh; display: grid; place-items: center; padding: 32px; background: var(--canvas); }.auth-card { width: min(420px, 100%); padding: 34px; border: 1px solid var(--grid); border-radius: 10px; background: white; box-shadow: 0 20px 60px rgba(16,24,32,.08); }.auth-card .brand-mark { display: inline-flex; margin-bottom: 22px; }.auth-card h1 { margin: 13px 0 10px; font-size: 30px; letter-spacing: -.06em; }.auth-card p { margin: 0 0 22px; color: var(--muted); font-size: 12px; line-height: 1.65; }.auth-card .quiet-link { display: block; margin-top: 16px; text-align: center; }.auth-state { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 9px; color: var(--muted); }.auth-state strong { color: var(--ink); font-size: 13px; }.auth-state small { font-size: 10px; }.settings-grid, .wallet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }.settings-card, .wallet-card, .intent-card { padding: 21px; }.settings-card:last-child { grid-column: 1 / -1; }.settings-identity { display: flex; align-items: center; gap: 12px; margin: 20px 0; }.settings-avatar { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; color: white; background: var(--ink); font-weight: 800; }.settings-identity strong, .settings-identity small { display: block; }.settings-identity small { margin-top: 4px; color: var(--muted); font-size: 10px; }.settings-identity .mono-label { margin-top: 8px; }.settings-boundary { display: flex; align-items: flex-start; gap: 9px; padding: 12px; border: 1px solid #cce8de; border-radius: 7px; color: var(--mint); background: #f3fbf8; }.settings-boundary span { color: var(--ink); }.settings-boundary strong, .settings-boundary small { display: block; }.settings-boundary strong { font-size: 10px; }.settings-boundary small { margin-top: 4px; color: var(--muted); font-size: 9px; line-height: 1.45; }.billing-state { display: flex; align-items: center; justify-content: space-between; margin: 19px 0 11px; }.billing-state strong { font: 16px var(--mono); }.settings-copy { min-height: 42px; margin: 0 0 15px; color: var(--muted); font-size: 10px; line-height: 1.5; }.settings-unavailable { display: flex; align-items: center; gap: 7px; padding: 10px; border: 1px solid #f1ddba; border-radius: 6px; color: var(--amber); background: #fffbf1; font: 9px var(--mono); }.wallet-page .page-heading-row { margin-bottom: 20px; }.wallet-safety-banner { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 15px; padding: 16px 18px; border: 1px solid #f1ddba; border-radius: 8px; color: var(--amber); background: #fffbf1; }.wallet-safety-banner strong, .wallet-safety-banner small { display: block; }.wallet-safety-banner strong { color: var(--ink); font-size: 11px; }.wallet-safety-banner small { margin-top: 5px; color: var(--muted); font-size: 10px; line-height: 1.45; }.wallet-field { display: grid; gap: 7px; margin: 20px 0 13px; }.wallet-field > span { color: var(--muted); font: 10px var(--mono); }.wallet-field input { width: 100%; padding: 11px 12px; border: 1px solid var(--grid); border-radius: 6px; color: var(--ink); background: #fbfdfc; font: 12px var(--mono); outline: none; }.wallet-field input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,.1); }.field-note { display: block; margin-top: 12px; color: var(--muted); font-size: 9px; line-height: 1.45; }.intent-preview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 17px 0; }.intent-preview span { padding: 10px; border: 1px solid #edf1ef; border-radius: 6px; }.intent-preview small, .intent-preview strong { display: block; }.intent-preview small { color: var(--muted); font: 8px var(--mono); }.intent-preview strong { margin-top: 6px; font: 10px var(--mono); }.intent-card { margin-top: 15px; }.intent-card pre { overflow: auto; margin: 18px 0; padding: 14px; border-radius: 7px; color: #dbe7e3; background: var(--ink); font: 10px/1.6 var(--mono); }.inline-success, .inline-error { margin-top: 15px; padding: 11px 13px; border-radius: 6px; font-size: 10px; }.inline-success { color: var(--mint); border: 1px solid #cce8de; background: #f3fbf8; }.inline-error { color: var(--coral); border: 1px solid #efcaca; background: #fff4f3; }
 @media (max-width: 700px) { .settings-grid, .wallet-grid { grid-template-columns: 1fr; }.settings-card:last-child { grid-column: auto; }.intent-preview { grid-template-columns: 1fr; } }
+
+/* Shared footer, Docs, Legal, and Demo delta responsiveness */
+.site-footer { flex-wrap: wrap; gap: 1rem 1.5rem; }
+.footer-links { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 1.15rem; font-size: 13px; }
+.footer-links a { color: var(--muted); text-decoration: none; font-weight: 500; transition: color .15s ease; }
+.footer-links a:hover, .footer-links a:focus-visible { color: var(--blue); }
+.footer-copy { color: var(--muted); }
+
+.docs-layout { display: grid; grid-template-columns: minmax(190px, 235px) minmax(0, 1fr); gap: 2.25rem; padding-top: 2.5rem; padding-bottom: 4rem; align-items: start; width: 100%; max-width: 100%; }
+.docs-sidebar { position: sticky; top: 5.5rem; display: flex; flex-direction: column; gap: .35rem; min-width: 0; max-width: 100%; }
+.docs-nav-list { display: flex; flex-direction: column; gap: .25rem; min-width: 0; max-width: 100%; }
+.docs-nav-btn { text-align: left; padding: .55rem .8rem; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--ink); font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.docs-nav-btn.active { background: #fff; border-color: var(--grid); color: var(--blue); font-weight: 600; }
+.docs-refs { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--grid); display: flex; flex-direction: column; gap: .5rem; }
+.docs-article { padding: 2rem; display: flex; flex-direction: column; gap: 1.2rem; min-width: 0; max-width: 100%; overflow-wrap: break-word; }
+.docs-article pre { max-width: 100%; overflow-x: auto; }
+.architecture-code pre { overflow-x: auto; white-space: pre; }
+.code-line { display: block; white-space: pre; }
+.environment-select { white-space: nowrap; }
+
+.legal-main { padding-top: 2.5rem; padding-bottom: 4rem; max-width: 820px; }
+.legal-card { padding: 2.25rem; display: flex; flex-direction: column; gap: .95rem; line-height: 1.65; }
+.legal-card h1 { margin: .25rem 0 .4rem; font-size: clamp(26px, 4vw, 36px); letter-spacing: -.04em; }
+.legal-card h2 { margin: .65rem 0 0; font-size: 16px; }
+.legal-card p { margin: 0; color: var(--muted); font-size: 14px; }
+.legal-card a { color: var(--blue); }
+
+.demo-delta-strip { margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--grid); font-size: .82rem; }
+.demo-delta-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; margin-bottom: .45rem; }
+.demo-delta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.demo-delta-cell { padding: .5rem .65rem; background: var(--canvas); border-radius: 6px; border: 1px solid #edf1ef; }
+.demo-delta-cell span { display: block; color: var(--muted); font-size: .72rem; }
+.demo-delta-cell strong { font: 700 .95rem var(--mono); }
+
+@media (max-width: 860px) {
+  .docs-layout { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-top: 1.5rem; }
+  .docs-sidebar { position: static; width: 100%; overflow: hidden; }
+  .docs-nav-list { flex-direction: row; width: 100%; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .docs-nav-btn { flex: 0 0 auto; }
+  .docs-refs { flex-direction: row; align-items: center; flex-wrap: wrap; margin-top: .75rem; padding-top: .75rem; }
+  .docs-article { padding: 1.35rem; width: 100%; }
+  .legal-card { padding: 1.5rem; }
+}
+
+@media (max-width: 620px) {
+  .site-footer { flex-direction: column; align-items: flex-start; padding-left: 18px; padding-right: 18px; }
+  .demo-delta-grid { grid-template-columns: 1fr; }
+  .docs-article h1 { font-size: 1.55rem !important; }
+  .marketing-nav { flex-wrap: wrap; gap: .5rem; padding-top: .75rem; padding-bottom: .75rem; }
+  .marketing-links { order: 3; width: 100%; overflow-x: auto; justify-content: flex-start; gap: 1rem; padding-bottom: 2px; }
+}
+

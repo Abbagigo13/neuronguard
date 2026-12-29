@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ExternalLink, GitBranch, LockKeyhole, ShieldCheck, Terminal } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { SiteFooter } from '../components/SiteFooter'
 
 type SectionId = 'overview' | 'getting-started' | 'how-it-works' | 'architecture' | 'api' | 'security' | 'faq'
 
@@ -19,7 +20,7 @@ export function DocsPage() {
   const [active, setActive] = useState<SectionId>('overview')
 
   return (
-    <div className="marketing-page" style={{ minHeight: '100vh' }}>
+    <div className="marketing-page">
       <header className="marketing-nav">
         <button className="marketing-brand" onClick={() => navigate('/')} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
           <span className="brand-mark"><ShieldCheck size={17} /></span>
@@ -37,32 +38,24 @@ export function DocsPage() {
         </div>
       </header>
 
-      <main className="section-container" style={{ display: 'grid', gridTemplateColumns: 'minmax(180px, 230px) 1fr', gap: '2.5rem', paddingTop: '2.5rem', paddingBottom: '4rem', alignItems: 'start' }}>
-        <aside style={{ position: 'sticky', top: '5.5rem', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+      <main className="section-container docs-layout">
+        <aside className="docs-sidebar">
           <span className="eyebrow" style={{ marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
             <BookOpen size={13} /> Documentation
           </span>
-          {sections.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => setActive(s.id)}
-              style={{
-                textAlign: 'left',
-                padding: '0.55rem 0.8rem',
-                borderRadius: '8px',
-                border: '1px solid transparent',
-                background: active === s.id ? '#FFFFFF' : 'transparent',
-                borderColor: active === s.id ? '#DDE4E1' : 'transparent',
-                color: active === s.id ? '#2563EB' : '#101820',
-                fontWeight: active === s.id ? 600 : 500,
-                cursor: 'pointer',
-              }}
-            >
-              {s.label}
-            </button>
-          ))}
-          <div style={{ marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid #DDE4E1', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+          <div className="docs-nav-list">
+            {sections.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                className={`docs-nav-btn ${active === s.id ? 'active' : ''}`}
+                onClick={() => setActive(s.id)}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+          <div className="docs-refs">
             <span className="eyebrow">Official References</span>
             <a href="https://docs.bittensor.com/" target="_blank" rel="noreferrer" className="quiet-link" style={{ fontSize: '0.85rem' }}>
               Bittensor Docs <ExternalLink size={12} />
@@ -73,7 +66,7 @@ export function DocsPage() {
           </div>
         </aside>
 
-        <article className="panel" style={{ padding: '2rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+        <article className="panel docs-article">
           {active === 'overview' && (
             <>
               <span className="eyebrow">Track 2 · Developer Tools &amp; Infrastructure</span>
@@ -207,6 +200,8 @@ src/pages/SubnetsPage.tsx     Public testnet shadow observer`}</code></pre>
           )}
         </article>
       </main>
+
+      <SiteFooter />
     </div>
   )
 }

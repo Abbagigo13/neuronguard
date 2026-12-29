@@ -110,22 +110,22 @@ export function DemoPage() {
                 </div>
               ))}
             </div>
-            <div style={{ marginTop: '1rem', paddingTop: '0.9rem', borderTop: '1px solid #DDE4E1', fontSize: '0.82rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
+            <div className="demo-delta-strip">
+              <div className="demo-delta-head">
                 <span className="mono-label">BASELINE (dup=0) vs CURRENT (seed 42)</span>
                 <span className="mono-label">{baseline.decision.toUpperCase()} → {result.decision.toUpperCase()}</span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.5rem' }}>
-                <div style={{ padding: '0.45rem 0.6rem', background: '#F6F8F7', borderRadius: '6px' }}>
-                  <div style={{ color: '#66736F', fontSize: '0.72rem' }}>Validity Δ</div>
+              <div className="demo-delta-grid">
+                <div className="demo-delta-cell">
+                  <span>Validity Δ</span>
                   <strong style={{ color: validityDelta > 0 ? '#087B6E' : '#101820' }}>{validityDelta > 0 ? '+' : ''}{validityDelta.toFixed(2)}</strong>
                 </div>
-                <div style={{ padding: '0.45rem 0.6rem', background: '#F6F8F7', borderRadius: '6px' }}>
-                  <div style={{ color: '#66736F', fontSize: '0.72rem' }}>Copied emission Δ</div>
+                <div className="demo-delta-cell">
+                  <span>Copied emission Δ</span>
                   <strong style={{ color: captureDelta < 0 ? '#087B6E' : '#101820' }}>{captureDelta > 0 ? '+' : ''}{captureDelta}%</strong>
                 </div>
-                <div style={{ padding: '0.45rem 0.6rem', background: '#F6F8F7', borderRadius: '6px' }}>
-                  <div style={{ color: '#66736F', fontSize: '0.72rem' }}>Inversions Δ</div>
+                <div className="demo-delta-cell">
+                  <span>Inversions Δ</span>
                   <strong style={{ color: inversionsDelta < 0 ? '#087B6E' : '#101820' }}>{inversionsDelta > 0 ? '+' : ''}{inversionsDelta}</strong>
                 </div>
               </div>
